@@ -1,19 +1,32 @@
 # 安裝與遊玩
 
-## 安裝中文版
+## Windows（v1.1.0）
 
-到 [Releases](https://github.com/tzengyuxio/kami-zh/releases) 下載修補程式
-（Windows：`kami-zh-patch-*-windows.zip`；macOS：`*-macos.zip`）。修補程式只含譯文，
-需要自備 DOS/V 原版安裝後的 `KAMI` 資料夾。
+到 [Releases](https://github.com/tzengyuxio/kami-zh/releases) 下載 `kami-zh-v1.1.0-windows.exe`（內附 DOSBox-X）；
+已經裝好 DOSBox-X 的人可以改用 `-windows-lite.exe`。修補程式只含譯文，需要自備 DOS/V 原版安裝後的 `KAMI` 資料夾。
+
+1. 執行 exe，選擇原版的 `KAMI` 資料夾（不要選舊版修補程式產生的 `KAMI_ZH`）。
+2. 按「安裝中文化」。原檔與存檔會先備份，之後按「還原原版」就能回到日文版。
+3. 按「開始玩」。遊戲以滑鼠操作，片頭按一下滑鼠可以跳過。
+
+`END.EXE`、`OPEN.EXE`、`SDATA.CIM`、`RPDATA.CIM` 損毀時可以跳過，之後換成完好的檔再補裝；
+`MAIN.EXE`、`EVENT.DAT` 不符時不能安裝。
+
+要接著玩舊版 `KAMI_ZH` 的進度，把 `SAVEDATA.DAT` 與 `USERDISK.DIR` **兩個檔都**複製到 `KAMI`；
+少了 `USERDISK.DIR`，遊戲會清空存檔。
+
+首次執行若出現 SmartScreen 警告，按「其他資訊」→「仍要執行」。
+
+## macOS（v1.0.1）
+
+下載 [v1.0.1](https://github.com/tzengyuxio/kami-zh/releases/tag/v1.0.1) 的 `kami-zh-patch-v1.0.1-macos.zip`，譯文與 v1.1.0 相同。
 
 1. 把 `kami-zh-patch` 放進 `KAMI` 資料夾（或旁邊）執行，也可以把 `KAMI` 資料夾拖到程式上。
 2. 程式會在旁邊建立 `KAMI_ZH`，裡面就是中文版；原本的 `KAMI` 不會被修改。
-   寫入前會先檢查所有檔案，一次列出不符的檔案與原因（其他版本、已修改過，或從磁片複製時就已損毀）。
-   `MAIN.EXE`、`EVENT.DAT` 不符時直接停止；`END.EXE`、`OPEN.EXE`、`SDATA.CIM`、`RPDATA.CIM` 不符時
-   可以選擇跳過，其他檔案照常中文化，跳過的檔案原樣複製。
+   檔案不符時會列出原因，可跳過的檔案與 Windows 版相同。
+3. 照下面「用 DOSBox-X 遊玩」的說明啟動。
 
-Windows 首次執行若出現 SmartScreen 警告，按「其他資訊」→「仍要執行」；macOS 若被擋，
-先執行 `xattr -d com.apple.quarantine kami-zh-patch`。
+若被系統擋下，先執行 `xattr -d com.apple.quarantine kami-zh-patch`。
 
 ## 網頁版（開發中）
 

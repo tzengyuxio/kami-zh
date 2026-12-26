@@ -1,0 +1,42 @@
+{
+  "id": "kami-zh",
+  "title": "神々の大地",
+  "version": "1.1.0",
+  "credit": "中文化 by 司馬Game",
+  "links": {
+    "site": "https://simagame.me/"
+  },
+  "targets": [
+    {
+      "id": "kami",
+      "title": "神々の大地 ～古事記外伝～",
+      "header": "../posts/header.png",
+      "summary": [
+        "支援 KOEI 1993 年 DOS/V 日文版 · 需要自備遊戲檔",
+        "劇情、介面、人名與魔物名，以及片頭與結局"
+      ],
+      "notes": [
+        "遊戲以滑鼠操作，片頭按一下滑鼠就能跳過。請選原版的 KAMI 資料夾，不要選舊版修補程式產生的 KAMI_ZH。",
+        "要接著玩 KAMI_ZH 裡的進度，把 SAVEDATA.DAT 與 USERDISK.DIR 兩個檔都複製到 KAMI，再開始玩；少了 USERDISK.DIR，遊戲會清空存檔。"
+      ],
+      "probe": "KAMI.COM",
+      "originals": ["../game/KAMI"],
+      "diff": ["EVENT.DAT"],
+      "layers": [
+        { "src": "../build/tbh/KAMI", "dest": "", "exclude": ["ENDING.COM"] },
+        { "src": "../build/tbh/floppy.img", "dest": "simagame", "name": "da.img" },
+        { "src": "../build/tbh/floppy.img", "dest": "simagame", "name": "db.img" },
+        { "src": "kami-zh.conf", "dest": "simagame" }
+      ],
+      "optional": {
+        "END.EXE": "結局會維持原檔的狀態（日文；若檔案損毀，破關後的結局也無法正常播放）",
+        "OPEN.EXE": "片頭會維持原檔的狀態（日文；若檔案損毀，可能無法正常播放）",
+        "SDATA.CIM": "人名與村名會維持日文（若檔案損毀，新遊戲可能無法正常進行）",
+        "RPDATA.CIM": "魔物名會維持日文（若檔案損毀，戰鬥可能無法正常進行）"
+      },
+      "saves": ["%GAME%/SAVEDATA.DAT", "%GAME%/USERDISK.DIR"],
+      "saves_note": "日文版的存檔也能讀，但人名與村名會維持日文。",
+      "launch": { "dosbox": "simagame/kami-zh.conf" }
+    }
+  ]
+}

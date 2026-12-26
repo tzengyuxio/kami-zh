@@ -56,6 +56,8 @@ uv pip install pillow
 | `tools/savepatch.py` | 把舊存檔裡的村名、人名更新成目前 build 的譯名（原檔留 `.bak`） |
 | `tools/maxgear.py` | 遊玩輔助：把 build 的 `MAIN.EXE` 中所有武器攻擊、防具防禦設成 255（`install.py` 會還原，需重跑） |
 | `tools/weakfoes.py` | 遊玩輔助：把 build 的 `RPDATA.CIM` 魔物體力、`BPDATA.CIM` 頭目各部位體力設成 10（`install.py` 會還原，需重跑） |
+| `tools/tbh.sh` | 照 `tbh/kami-zh.json` 打包 `build/kami-zh.tbh` 並檢查；加 `apps` 編出四個版本的圖形介面修補程式 |
+| `tools/floppy.py` | 產生空白的 1.44 MB 軟碟映像（圖形介面修補程式用） |
 | `tools/mousetsr.py` | 產生腳本化滑鼠的 DOS TSR，用來自動化選單操作 |
 | `tools/exptsr.py` | 產生熱鍵 TSR：遊戲中按 Ctrl+E，指定人物下次獲得經驗即升級 |
 | `tools/statepeek.py` | 從 DOSBox-X 快照讀出人物等級、經驗與能力值 |
@@ -177,6 +179,27 @@ gh release create v1.0.0 patcher/dist/*.zip
 
 實例：有玩家的 `END.EXE` 大小、日期都對，但 `0xD000` 之後 5,057 bytes 全是 `0xF6`（結局文字所在），
 是磁片複製失敗的壞檔，不是另一個版本。這種檔案無法從差異檔補回（差異檔不帶原版資料），只能換完好的檔案。
+
+## 圖形介面修補程式（`tbh/`）
+
+用姊妹專案 tbh-patcher（放在同層的 `../tbh-patcher`） 出的安裝兼啟動程式：就地安裝到玩家的 `KAMI` 資料夾、可還原，並用 DOSBox-X 直接開始玩。
+
+```sh
+tools/tbh.sh          # 乾淨建置 → 打包 build/kami-zh.tbh → 對原版檢查
+tools/tbh.sh apps     # 同上，再編 build/kami-zh-v<版號>-{windows,macos}[-lite].{exe,dmg}
+```
+
+- 配方是 `tbh/kami-zh.json`（版號也在這裡），DOSBox-X 設定是 `tbh/kami-zh.conf`，裝到玩家遊戲資料夾的 `simagame/`。
+  主圖 `posts/header.png` 是標題畫面，不進版控。
+- 寫 9 個檔：6 個差異（`MAIN.EXE`、`EVENT.DAT`、`OPEN.EXE`、`END.EXE`、`SDATA.CIM`、`RPDATA.CIM`）、設定檔與兩張軟碟映像。
+  `EVENT.DAT` 重建過，差異很大，打包工具預設會整檔放入；配方用 `diff` 指定做差異，才不會夾帶原版資料，也才會驗證原檔。
+  `ENDING.COM` 含原版程式碼，配方排除。
+- 遊戲要求 A: 是真的軟碟。映像由修補程式放進 `simagame/`，不在啟動時用 `imgmake` 產生，這樣還原時會一起移除。
+  `BDISK.VER` 是遊戲檔，不放進包裡，啟動時才從玩家的資料夾複製到 A:。
+- 存檔是 `SAVEDATA.DAT` 與 `USERDISK.DIR`（0 byte），安裝與還原前都會備份。**少了 `USERDISK.DIR`，遊戲啟動時會直接
+  清空 `SAVEDATA.DAT`**，不會詢問，搬存檔時兩個檔要一起搬。
+- 可跳過的檔與命令列版相同，寫在配方的 `optional`（值是畫面上顯示的後果）：`END.EXE`、`OPEN.EXE`、`SDATA.CIM`、`RPDATA.CIM`
+  不符時，玩家確認後其他檔照裝，之後換成完好的檔可以補裝。`MAIN.EXE`、`EVENT.DAT` 不符就不能安裝。
 
 ## 網頁版
 

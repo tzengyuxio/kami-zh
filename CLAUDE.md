@@ -68,6 +68,8 @@ tools/dosbox/run.sh [秒數]
 
 `tools/release.sh VERSION` 產生玩家用的修補程式（`patcher/`，Go，內嵌 `mkpatch.py` 做的差異檔），輸出到 `patcher/dist/`。它自己在暫存目錄建置，不含遊戲修改；不要拿 `build/KAMI` 做差異（可能套過 `weakfoes.py`、跳過片頭）。
 
+`tools/tbh.sh` 用姊妹專案 tbh-patcher 出圖形介面修補程式（配方在 `tbh/`；v1.1.0 起 Windows 版用它發布，macOS 版待簽章公證），細節見 `docs/development.md`。
+
 網頁版在 `web/`（js-dos＋DOSBox-X WASM，玩家在瀏覽器裡選原版檔、套用同一份 `kami-zh.kzp`），`tools/web.sh` 組出 `web/dist/`，細節見 `docs/development.md`。
 
 ## 模擬器踩坑

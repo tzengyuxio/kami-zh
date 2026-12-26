@@ -8,9 +8,12 @@
 
 ## 安裝與遊玩
 
-到 [Releases](https://github.com/tzengyuxio/kami-zh/releases) 下載修補程式（Windows／macOS），
-放進自備的 DOS/V 原版 `KAMI` 資料夾執行，旁邊會產生中文版 `KAMI_ZH`（原資料夾不動）。
-用 [DOSBox-X](https://dosbox-x.com/) 的 DOS/V 模式遊玩，壓縮檔附有設定檔。
+到 [Releases](https://github.com/tzengyuxio/kami-zh/releases) 下載修補程式，需自備 DOS/V 原版的 `KAMI` 資料夾。
+
+- **Windows**：下載 v1.1.0 的 `kami-zh-v1.1.0-windows.exe`，執行後選 `KAMI` 資料夾，按「安裝中文化」，再按「開始玩」。
+  已內附 DOSBox-X，可隨時還原成原版。
+- **macOS**：請用 [v1.0.1](https://github.com/tzengyuxio/kami-zh/releases/tag/v1.0.1)（譯文相同），
+  會在旁邊產生中文版 `KAMI_ZH`，再用 [DOSBox-X](https://dosbox-x.com/) 的 DOS/V 模式遊玩。
 
 詳細步驟、DOSBox-X 設定要點見 [`docs/playing.md`](docs/playing.md)。
 
@@ -36,7 +39,8 @@
 ```sh
 python3 tools/install.py   # game/ → build/，套用全部譯文
 tools/dosbox/run.sh        # 在 DOSBox-X 執行
-tools/release.sh v1.0.0    # 編出玩家用的修補程式
+tools/release.sh v1.0.0    # 編出玩家用的修補程式（命令列）
+tools/tbh.sh apps          # 編出圖形介面版，需要 tbh-patcher
 ```
 
 環境、工具一覽、回寫流程、發佈與模擬器踩坑見 [`docs/development.md`](docs/development.md)。
